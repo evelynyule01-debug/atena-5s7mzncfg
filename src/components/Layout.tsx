@@ -50,7 +50,9 @@ export default function Layout() {
         localStorage.setItem(FS_KEY, '1')
         setFs(true)
       }
-    } catch {}
+    } catch {
+      /* tela cheia pode ser bloqueada pelo navegador */
+    }
   }
 
   const items = [

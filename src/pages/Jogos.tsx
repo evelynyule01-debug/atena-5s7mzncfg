@@ -63,7 +63,9 @@ export default function Jogos() {
         try {
           const pontos = await registrarJogo(novosAcertos, perguntas.length)
           toast({ title: `+${pontos} XP ⚡` })
-        } catch {}
+        } catch {
+          /* XP do jogo registra quando a conexão volta */
+        }
       }
     }, 650)
   }

@@ -45,7 +45,7 @@ migrate(
           { name: 'created', type: 'autodate', onCreate: true, onUpdate: false },
           { name: 'updated', type: 'autodate', onCreate: true, onUpdate: true },
         ],
-        indexes: [{ name: 'idx_progress_user', fields: ['user_id', 'module_slug'], unique: true }],
+        indexes: ['CREATE UNIQUE INDEX idx_progress_user ON progress (user_id, module_slug)'],
       }),
     )
 
@@ -79,7 +79,7 @@ migrate(
           { name: 'created', type: 'autodate', onCreate: true, onUpdate: false },
           { name: 'updated', type: 'autodate', onCreate: true, onUpdate: true },
         ],
-        indexes: [{ name: 'idx_xp_user', fields: ['user_id'] }],
+        indexes: ['CREATE INDEX idx_xp_user ON xp_events (user_id)'],
       }),
     )
 
@@ -119,7 +119,7 @@ migrate(
           { name: 'created', type: 'autodate', onCreate: true, onUpdate: false },
           { name: 'updated', type: 'autodate', onCreate: true, onUpdate: true },
         ],
-        indexes: [{ name: 'idx_medals_user', fields: ['user_id', 'medalha'], unique: true }],
+        indexes: ['CREATE UNIQUE INDEX idx_medals_user ON medals (user_id, medalha)'],
       }),
     )
 
@@ -147,7 +147,7 @@ migrate(
           { name: 'created', type: 'autodate', onCreate: true, onUpdate: false },
           { name: 'updated', type: 'autodate', onCreate: true, onUpdate: true },
         ],
-        indexes: [{ name: 'idx_notes_user', fields: ['user_id', 'module_slug'], unique: true }],
+        indexes: ['CREATE UNIQUE INDEX idx_notes_user ON notes (user_id, module_slug)'],
       }),
     )
 
@@ -176,7 +176,7 @@ migrate(
           { name: 'created', type: 'autodate', onCreate: true, onUpdate: false },
           { name: 'updated', type: 'autodate', onCreate: true, onUpdate: true },
         ],
-        indexes: [{ name: 'idx_games_user', fields: ['user_id'] }],
+        indexes: ['CREATE INDEX idx_games_user ON game_scores (user_id)'],
       }),
     )
 
@@ -204,7 +204,7 @@ migrate(
           { name: 'created', type: 'autodate', onCreate: true, onUpdate: false },
           { name: 'updated', type: 'autodate', onCreate: true, onUpdate: true },
         ],
-        indexes: [{ name: 'idx_certs_user', fields: ['user_id', 'trilha'], unique: true }],
+        indexes: ['CREATE UNIQUE INDEX idx_certs_user ON certificates (user_id, trilha)'],
       }),
     )
 

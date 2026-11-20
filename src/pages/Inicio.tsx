@@ -31,6 +31,7 @@ export default function Inicio() {
         setMedalhas(m)
         setProgresso(p)
       } catch {
+        /* silencioso: início carrega o que houver */
       } finally {
         setCarregando(false)
       }

@@ -37,6 +37,7 @@ export default function Painel() {
         setCerts(c)
         setMedalhas(m)
       } catch {
+        /* silencioso: painel carrega o que houver */
       } finally {
         setCarregando(false)
       }

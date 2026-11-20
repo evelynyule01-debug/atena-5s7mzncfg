@@ -21,6 +21,7 @@ export default function Ranking() {
         setXp(x)
         setProgresso(p)
       } catch {
+        /* silencioso: ranking carrega o que houver */
       } finally {
         setCarregando(false)
       }

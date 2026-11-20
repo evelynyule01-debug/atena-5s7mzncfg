@@ -67,14 +67,12 @@ const darMedalhaSeNaoTem = async (medalha: string) => {
 /* Upsert de progresso do módulo */
 export const upsertProgresso = async (moduleSlug: string, dados: Partial<Progress>) => {
   try {
-    const rec = await pb
-      .collection('progress')
-      .getFirstListItem(
-        pb.filter('user_id = {:u} && module_slug = {:m}', {
-          u: pb.authStore.record?.id,
-          m: moduleSlug,
-        }),
-      )
+    const rec = await pb.collection('progress').getFirstListItem(
+      pb.filter('user_id = {:u} && module_slug = {:m}', {
+        u: pb.authStore.record?.id,
+        m: moduleSlug,
+      }),
+    )
     return await pb.collection('progress').update(rec.id, dados)
   } catch {
     return await pb.collection('progress').create({
@@ -87,14 +85,12 @@ export const upsertProgresso = async (moduleSlug: string, dados: Partial<Progres
 
 /* Concluir módulo (XP uma vez só — status já concluído não paga de novo) */
 export const concluirModulo = async (modulo: Modulo) => {
-  const ja = await pb
-    .collection('progress')
-    .getFullList({
-      filter: pb.filter('user_id = {:u} && module_slug = {:m}', {
-        u: pb.authStore.record?.id,
-        m: modulo.slug,
-      }),
-    })
+  const ja = await pb.collection('progress').getFullList({
+    filter: pb.filter('user_id = {:u} && module_slug = {:m}', {
+      u: pb.authStore.record?.id,
+      m: modulo.slug,
+    }),
+  })
   const rec = ja[0]
   if (rec?.status === 'concluido') return rec
   await upsertProgresso(modulo.slug, {
@@ -108,14 +104,12 @@ export const concluirModulo = async (modulo: Modulo) => {
 
 /* Registrar tentativa de quiz; devolve se foi aprovado */
 export const registrarQuiz = async (moduleSlug: string, score: number, aprovacao: number) => {
-  const ja = await pb
-    .collection('progress')
-    .getFullList({
-      filter: pb.filter('user_id = {:u} && module_slug = {:m}', {
-        u: pb.authStore.record?.id,
-        m: moduleSlug,
-      }),
-    })
+  const ja = await pb.collection('progress').getFullList({
+    filter: pb.filter('user_id = {:u} && module_slug = {:m}', {
+      u: pb.authStore.record?.id,
+      m: moduleSlug,
+    }),
+  })
   const anterior = ja[0]
   const attempts = (anterior?.attempts || 0) + 1
   const aprovado = score >= aprovacao
@@ -171,14 +165,12 @@ export const verificarTrilhaCompleta = async (role: string, slugs: string[]) => 
 
 /* Caderno */
 export const getNota = (moduleSlug: string) =>
-  pb
-    .collection('notes')
-    .getFirstListItem(
-      pb.filter('user_id = {:u} && module_slug = {:m}', {
-        u: pb.authStore.record?.id,
-        m: moduleSlug,
-      }),
-    )
+  pb.collection('notes').getFirstListItem(
+    pb.filter('user_id = {:u} && module_slug = {:m}', {
+      u: pb.authStore.record?.id,
+      m: moduleSlug,
+    }),
+  )
 
 export const salvarNota = async (moduleSlug: string, texto: string) => {
   try {
