@@ -29,33 +29,21 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         },
         {
           "name": "role",
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "vendedor",
-            "tecnico",
-            "entregador",
-            "caixa",
-            "estoque",
-            "gerencia"
-          ]
+          "selectValues": ["vendedor", "tecnico", "entregador", "caixa", "estoque", "gerencia"]
         }
       ],
       "indexes": [
@@ -92,10 +80,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "em_andamento",
-            "concluido"
-          ]
+          "selectValues": ["em_andamento", "concluido"]
         },
         {
           "name": "score",
@@ -120,24 +105,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_progress_user ON progress (user_id, module_slug)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_progress_user ON progress (user_id, module_slug)"]
     },
     {
       "name": "xp_events",
@@ -168,13 +146,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "modulo",
-            "quiz",
-            "trilha",
-            "jogo",
-            "medalha"
-          ]
+          "selectValues": ["modulo", "quiz", "trilha", "jogo", "medalha"]
         },
         {
           "name": "descricao",
@@ -187,24 +159,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE INDEX idx_xp_user ON xp_events (user_id)"
-      ]
+      "indexes": ["CREATE INDEX idx_xp_user ON xp_events (user_id)"]
     },
     {
       "name": "medals",
@@ -243,24 +208,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_medals_user ON medals (user_id, medalha)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_medals_user ON medals (user_id, medalha)"]
     },
     {
       "name": "notes",
@@ -297,24 +255,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_notes_user ON notes (user_id, module_slug)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_notes_user ON notes (user_id, module_slug)"]
     },
     {
       "name": "game_scores",
@@ -339,9 +290,7 @@
           "type": "select",
           "required": false,
           "system": false,
-          "selectValues": [
-            "relampago"
-          ]
+          "selectValues": ["relampago"]
         },
         {
           "name": "acertos",
@@ -360,24 +309,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE INDEX idx_games_user ON game_scores (user_id)"
-      ]
+      "indexes": ["CREATE INDEX idx_games_user ON game_scores (user_id)"]
     },
     {
       "name": "certificates",
@@ -414,24 +356,17 @@
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate"
-          ]
+          "autodateTriggers": ["onCreate"]
         },
         {
           "name": "updated",
           "type": "autodate",
           "required": false,
           "system": false,
-          "autodateTriggers": [
-            "onCreate",
-            "onUpdate"
-          ]
+          "autodateTriggers": ["onCreate", "onUpdate"]
         }
       ],
-      "indexes": [
-        "CREATE UNIQUE INDEX idx_certs_user ON certificates (user_id, trilha)"
-      ]
+      "indexes": ["CREATE UNIQUE INDEX idx_certs_user ON certificates (user_id, trilha)"]
     }
   ]
 }

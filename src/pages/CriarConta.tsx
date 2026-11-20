@@ -30,8 +30,8 @@ export default function CriarConta() {
   const criar = async (e: React.FormEvent) => {
     e.preventDefault()
     setErro('')
-    if (senha.length < 6) {
-      setErro('A senha precisa ter pelo menos 6 caracteres.')
+    if (senha.length < 8) {
+      setErro('A senha precisa ter pelo menos 8 caracteres.')
       return
     }
     if (senha !== conf) {

@@ -16,8 +16,8 @@ export default function Conta() {
 
   const trocar = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (nova.length < 6) {
-      toast({ title: 'A nova senha precisa ter pelo menos 6 caracteres.', variant: 'destructive' })
+    if (nova.length < 8) {
+      toast({ title: 'A nova senha precisa ter pelo menos 8 caracteres.', variant: 'destructive' })
       return
     }
     if (nova !== conf) {
