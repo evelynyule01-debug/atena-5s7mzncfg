@@ -1,27 +1,49 @@
-/* Main App Component - Handles routing (using react-router-dom), query client and other providers - use this file to add all routes */
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import Index from './pages/Index'
-import NotFound from './pages/NotFound'
-import Layout from './components/Layout'
-
-// ONLY IMPORT AND RENDER WORKING PAGES, NEVER ADD PLACEHOLDER COMPONENTS OR PAGES IN THIS FILE
-// AVOID REMOVING ANY CONTEXT PROVIDERS FROM THIS FILE (e.g. TooltipProvider, Toaster, Sonner)
+import { AuthProvider } from '@/hooks/use-auth'
+import Layout from '@/components/Layout'
+import Login from '@/pages/Login'
+import Inicio from '@/pages/Inicio'
+import Trilha from '@/pages/Trilha'
+import Modulo from '@/pages/Modulo'
+import Quiz from '@/pages/Quiz'
+import Jogos from '@/pages/Jogos'
+import Ranking from '@/pages/Ranking'
+import Medalhas from '@/pages/Medalhas'
+import Biblioteca from '@/pages/Biblioteca'
+import Certificados from '@/pages/Certificados'
+import Painel from '@/pages/Painel'
+import ComoUsar from '@/pages/ComoUsar'
+import Conta from '@/pages/Conta'
+import NotFound from '@/pages/NotFound'
 
 const App = () => (
   <BrowserRouter>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES MUST BE ADDED HERE */}
-        </Route>
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route element={<Layout />}>
+            <Route path="/" element={<Inicio />} />
+            <Route path="/trilha" element={<Trilha />} />
+            <Route path="/modulo/:slug" element={<Modulo />} />
+            <Route path="/quiz/:slug" element={<Quiz />} />
+            <Route path="/jogos" element={<Jogos />} />
+            <Route path="/ranking" element={<Ranking />} />
+            <Route path="/medalhas" element={<Medalhas />} />
+            <Route path="/biblioteca" element={<Biblioteca />} />
+            <Route path="/certificados" element={<Certificados />} />
+            <Route path="/painel" element={<Painel />} />
+            <Route path="/como-usar" element={<ComoUsar />} />
+            <Route path="/conta" element={<Conta />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </AuthProvider>
     </TooltipProvider>
   </BrowserRouter>
 )
