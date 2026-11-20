@@ -23,18 +23,24 @@ migrate(
       } catch (e) {}
     }
 
-    // conta da proprietária (gerência) — trocar a senha no 1º acesso
-    try {
-      app.findAuthRecordByEmail('_pb_users_auth_', 'evelynyule@varejaodasbateriasms.com.br')
-    } catch (e) {
-      const r = new Record(app.findCollectionByNameOrId('_pb_users_auth_'))
-      r.set('email', 'evelynyule@varejaodasbateriasms.com.br')
-      r.set('password', 'Atena@2026')
-      r.set('passwordConfirm', 'Atena@2026')
-      r.set('name', 'Evelyn Yule')
-      r.set('role', 'gerencia')
-      r.set('verified', true)
-      app.save(r)
+    // contas de gerência (autocadastro de gerência é bloqueado) — trocar a senha no 1º acesso
+    const gerencias = [
+      ['evelynyule@varejaodasbateriasms.com.br', 'Evelyn Yule'],
+      ['gabriela@varejaodasbateriasms.com.br', 'Gabriela'],
+    ]
+    for (const [email, name] of gerencias) {
+      try {
+        app.findAuthRecordByEmail('_pb_users_auth_', email)
+      } catch (e) {
+        const r = new Record(app.findCollectionByNameOrId('_pb_users_auth_'))
+        r.set('email', email)
+        r.set('password', 'Atena@2026')
+        r.set('passwordConfirm', 'Atena@2026')
+        r.set('name', name)
+        r.set('role', 'gerencia')
+        r.set('verified', true)
+        app.save(r)
+      }
     }
   },
   (app) => {
