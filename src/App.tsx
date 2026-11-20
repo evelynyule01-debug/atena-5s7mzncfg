@@ -5,6 +5,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { AuthProvider } from '@/hooks/use-auth'
 import Layout from '@/components/Layout'
 import Login from '@/pages/Login'
+import CriarConta from '@/pages/CriarConta'
 import Inicio from '@/pages/Inicio'
 import Trilha from '@/pages/Trilha'
 import Modulo from '@/pages/Modulo'
@@ -27,6 +28,7 @@ const App = () => (
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<Login />} />
+          <Route path="/criar-conta" element={<CriarConta />} />
           <Route element={<Layout />}>
             <Route path="/" element={<Inicio />} />
             <Route path="/trilha" element={<Trilha />} />

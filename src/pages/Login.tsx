@@ -1,6 +1,6 @@
 /* ATENA — login por papel: fundo azulão, faixa laranja, cartão claro, mascote */
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, BatteryCharging } from 'lucide-react'
 import { useAuth } from '@/hooks/use-auth'
 
@@ -98,9 +98,14 @@ export default function Login() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-[11px] leading-relaxed text-brand-navy/50">
-            Entre com o e-mail da sua função. Primeira vez? Use a senha inicial que a gerência
-            passou e troque em Minha Conta.
+          <p className="mt-6 text-center text-sm text-brand-navy/70">
+            Primeira vez?{' '}
+            <Link to="/criar-conta" className="font-bold text-brand-orange hover:underline">
+              Criar minha conta
+            </Link>
+          </p>
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-brand-navy/50">
+            Esqueceu a senha? Fale com a gerência.
           </p>
         </div>
       </div>
