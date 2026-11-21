@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, BatteryCharging } from 'lucide-react'
 import { useAuth } from '@/hooks/use-auth'
+import pb from '@/lib/pocketbase/client'
 
 const MASCOTE = 'https://varejaodasbateriasms.com.br/assets/images/landing/mascote-joinha.png'
 
@@ -16,6 +17,15 @@ export default function Login() {
   const [carregando, setCarregando] = useState(false)
 
   if (ready && me) return <Navigate to="/" replace />
+
+  const entrarComVarejaoId = async () => {
+    try {
+      await pb.collection('users').authWithOAuth2({ provider: 'oidc' })
+      navigate('/')
+    } catch {
+      setErro('Não deu para entrar com o Varejão ID. Tente pelo login normal.')
+    }
+  }
 
   const entrar = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -45,7 +55,6 @@ export default function Login() {
               A academia do Varejão das Baterias
             </p>
           </div>
-
           <form onSubmit={entrar} className="space-y-4">
             <div>
               <label className="mb-1 block text-xs font-semibold text-brand-navy/70">
@@ -97,13 +106,25 @@ export default function Login() {
               {carregando ? 'Ligando o motor…' : 'Entrar'}
             </button>
           </form>
-
-          <p className="mt-6 text-center text-sm text-brand-navy/70">
+          <div className="mt-5 flex items-center gap-3">
+            <div className="h-px flex-1 bg-brand-navy/10" />
+            <span className="text-[11px] font-semibold uppercase text-brand-navy/40">ou</span>
+            <div className="h-px flex-1 bg-brand-navy/10" />
+          </div>
+          <button
+            type="button"
+            onClick={entrarComVarejaoId}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border-2 border-brand-navy bg-white px-4 py-3 text-sm font-bold text-brand-navy shadow-sm transition hover:bg-brand-offwhite"
+          >
+            <img src={MASCOTE} alt="Varejão" className="h-5 w-5 object-contain" />
+            Entrar com Varejão ID
+          </button>
+          <p className="mt-5 text-center text-sm text-brand-navy/70">
             Primeira vez?{' '}
             <Link to="/criar-conta" className="font-bold text-brand-orange hover:underline">
               Criar minha conta
             </Link>
-          </p>
+          </p>{' '}
           <p className="mt-3 text-center text-[11px] leading-relaxed text-brand-navy/50">
             Esqueceu a senha? Fale com a gerência.
           </p>
