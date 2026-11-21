@@ -20,7 +20,15 @@ export default function Login() {
 
   const entrarComVarejaoId = async () => {
     try {
-      await pb.collection('users').authWithOAuth2({ provider: 'oidc' })
+      // página inteira (melhor no celular da equipe) — ao voltar, o use-auth
+      // salva a sessão que vem na URL e o authRefresh busca o papel atualizado
+      await pb.collection('users').authWithOAuth2({
+        provider: 'oidc',
+        urlCallback: (url: string) => {
+          window.location.replace(url)
+        },
+      })
+      await pb.collection('users').authRefresh()
       navigate('/')
     } catch {
       setErro('Não deu para entrar com o Varejão ID. Tente pelo login normal.')
