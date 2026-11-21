@@ -36,7 +36,9 @@ export default function VarejaoIdCallback() {
           codeVerifier: verifier,
           redirectURL: REDIRECT_OFICIAL,
         })
-        navigate('/', { replace: true })
+        // recarrega o app: a sessão foi gravada no authStore, mas o contexto
+        // de auth só revalida no boot — sem o reload a tela volta pro login
+        window.location.replace('/')
       } catch {
         setErro('Não deu para completar o login. Tente de novo pelo botão Varejão ID.')
       }
