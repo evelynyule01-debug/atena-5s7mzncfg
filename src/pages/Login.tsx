@@ -19,19 +19,20 @@ export default function Login() {
   if (ready && me) return <Navigate to="/" replace />
 
   const entrarComVarejaoId = async () => {
+    // fluxo sem popup (padrão "Entrar com Google" em página inteira):
+    // guarda o verificador PKCE + state e navega; a volta acontece na
+    // página /varejao-id/callback, que completa a sessão.
     try {
-      // página inteira (melhor no celular da equipe) — ao voltar, o use-auth
-      // salva a sessão que vem na URL e o authRefresh busca o papel atualizado
-      await pb.collection('users').authWithOAuth2({
-        provider: 'oidc',
-        urlCallback: (url: string) => {
-          window.location.replace(url)
-        },
-      })
-      await pb.collection('users').authRefresh()
-      navigate('/')
+      setCarregando(true)
+      const metodos = await pb.collection('users').listAuthMethods()
+      const provedor = metodos.authProviders.find((p: any) => p.name === 'oidc')
+      if (!provedor) throw new Error('sem provedor')
+      localStorage.setItem('vb_sso_verifier', provedor.codeVerifier)
+      localStorage.setItem('vb_sso_state', provedor.state)
+      window.location.href = provedor.authUrl
     } catch {
-      setErro('Não deu para entrar com o Varejão ID. Tente pelo login normal.')
+      setCarregando(false)
+      setErro('Não deu para começar o login Varejão ID. Tente de novo.')
     }
   }
 

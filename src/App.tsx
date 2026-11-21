@@ -6,6 +6,7 @@ import { AuthProvider } from '@/hooks/use-auth'
 import Layout from '@/components/Layout'
 import Login from '@/pages/Login'
 import CriarConta from '@/pages/CriarConta'
+import VarejaoIdCallback from '@/pages/VarejaoIdCallback'
 import Inicio from '@/pages/Inicio'
 import Trilha from '@/pages/Trilha'
 import Modulo from '@/pages/Modulo'
@@ -29,6 +30,7 @@ const App = () => (
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/criar-conta" element={<CriarConta />} />
+          <Route path="/varejao-id/callback" element={<VarejaoIdCallback />} />
           <Route element={<Layout />}>
             <Route path="/" element={<Inicio />} />
             <Route path="/trilha" element={<Trilha />} />
