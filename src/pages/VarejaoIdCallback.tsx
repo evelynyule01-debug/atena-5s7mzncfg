@@ -30,12 +30,7 @@ export default function VarejaoIdCallback() {
       try {
         localStorage.removeItem('vb_sso_verifier')
         localStorage.removeItem('vb_sso_state')
-        await pb.collection('users').authWithOAuth2Code({
-          provider: 'oidc',
-          code,
-          codeVerifier: verifier,
-          redirectURL: REDIRECT_OFICIAL,
-        })
+        await pb.collection('users').authWithOAuth2Code('oidc', code, verifier, REDIRECT_OFICIAL)
         // recarrega o app: a sessão foi gravada no authStore, mas o contexto
         // de auth só revalida no boot — sem o reload a tela volta pro login
         window.location.replace('/')
