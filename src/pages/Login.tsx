@@ -25,11 +25,13 @@ export default function Login() {
     try {
       setCarregando(true)
       const metodos = await pb.collection('users').listAuthMethods()
-      const provedor = metodos.authProviders.find((p: any) => p.name === 'oidc')
-      if (!provedor) throw new Error('sem provedor')
+      const provedor = metodos.oauth2.providers.find((p) => p.name === 'oidc')
+      if (!provedor?.authURL || !provedor.codeVerifier || !provedor.state) {
+        throw new Error('provedor Varejão ID indisponível')
+      }
       localStorage.setItem('vb_sso_verifier', provedor.codeVerifier)
       localStorage.setItem('vb_sso_state', provedor.state)
-      window.location.href = provedor.authUrl
+      window.location.href = provedor.authURL
     } catch {
       setCarregando(false)
       setErro('Não deu para começar o login Varejão ID. Tente de novo.')
