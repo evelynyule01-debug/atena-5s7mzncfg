@@ -1,4 +1,4 @@
-/* ATENA — criar conta: cada colaborador entra com o próprio nome e escolhe a função */
+/* ATENA — criar conta: o perfil é definido pelo servidor (todo usuário nasce 'vendedor') */
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import pb from '@/lib/pocketbase/client'
@@ -7,20 +7,11 @@ import { Eye, EyeOff, BatteryCharging } from 'lucide-react'
 
 const MASCOTE = 'https://varejaodasbateriasms.com.br/assets/images/landing/mascote-joinha.png'
 
-const FUNCOES = [
-  { value: 'vendedor', label: 'Vendedor' },
-  { value: 'tecnico', label: 'Técnico / Garantia' },
-  { value: 'entregador', label: 'Entregador' },
-  { value: 'caixa', label: 'Caixa / Administrativo' },
-  { value: 'estoque', label: 'Estoque' },
-]
-
 export default function CriarConta() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
-  const [role, setRole] = useState('vendedor')
   const [senha, setSenha] = useState('')
   const [conf, setConf] = useState('')
   const [ver, setVer] = useState(false)
@@ -46,7 +37,6 @@ export default function CriarConta() {
         email: emailLimpo,
         password: senha,
         passwordConfirm: senha,
-        role,
       })
       await login(emailLimpo, senha)
       navigate('/')
@@ -75,7 +65,7 @@ export default function CriarConta() {
               Criar minha conta
             </h1>
             <p className="mt-1 text-sm font-medium text-brand-navy/60">
-              Seu nome, sua função, sua trilha.
+              Seu nome, seu e-mail, sua trilha.
             </p>
           </div>
 
@@ -104,26 +94,6 @@ export default function CriarConta() {
                 placeholder="voce@varejaodasbateriasms.com.br"
                 className="w-full rounded-lg border border-brand-navy/15 bg-white px-4 py-2.5 text-sm text-brand-navy outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/30"
               />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-semibold text-brand-navy/70">
-                Sua função
-              </label>
-              <select
-                required
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-                className="w-full rounded-lg border border-brand-navy/15 bg-white px-4 py-2.5 text-sm text-brand-navy outline-none focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/30"
-              >
-                {FUNCOES.map((f) => (
-                  <option key={f.value} value={f.value}>
-                    {f.label}
-                  </option>
-                ))}
-              </select>
-              <p className="mt-1 text-[11px] text-brand-navy/50">
-                A função define a sua trilha. Não dá para mudar sozinho depois.
-              </p>
             </div>
             <div>
               <label className="mb-1 block text-xs font-semibold text-brand-navy/70">
@@ -185,8 +155,7 @@ export default function CriarConta() {
             </Link>
           </p>
           <p className="mt-3 text-center text-[11px] leading-relaxed text-brand-navy/50">
-            Conta de gerência é criada só pela gerência — colaboradores escolhem a própria função
-            aqui.
+            Conta de gerência é criada só pela gerência — todo colaborador começa como vendedor.
           </p>
         </div>
       </div>

@@ -36,10 +36,17 @@ export default function Ranking() {
     ;(porRole[role] = porRole[role] || []).push({ ...u, xp: xp[u.id] || 0 })
   }
 
+  // Map usuário -> contagem de progresso concluído, montado uma única vez
+  const concluidosPorUsuario = new Map<string, number>()
+  for (const p of progresso) {
+    if (p.status !== 'concluido') continue
+    concluidosPorUsuario.set(p.user_id, (concluidosPorUsuario.get(p.user_id) || 0) + 1)
+  }
+
   const concluidosDe = (userId: string, role: string) => {
     const trilha = trilhaDo(role)
-    const meus = progresso.filter((p) => p.user_id === userId && p.status === 'concluido')
-    return `${meus.length}/${trilha.modulos.length}`
+    const total = concluidosPorUsuario.get(userId) || 0
+    return `${total}/${trilha.modulos.length}`
   }
 
   const CORES = ['#FFD700', '#C0C0C0', '#CD7F32']

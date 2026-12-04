@@ -56,9 +56,17 @@ export default function Painel() {
   const nomeDe = (id: string) => users.find((u) => u.id === id)?.name || 'Colaborador'
   const roleDe = (id: string) => users.find((u) => u.id === id)?.role || 'vendedor'
 
+  // Map usuário -> registros de progresso, montado uma única vez
+  const progressoPorUsuario = new Map<string, any[]>()
+  for (const p of progresso) {
+    const lista = progressoPorUsuario.get(p.user_id)
+    if (lista) lista.push(p)
+    else progressoPorUsuario.set(p.user_id, [p])
+  }
+
   const resumo = users.map((u) => {
     const trilha = trilhaDo(u.role || 'vendedor')
-    const meus = progresso.filter((p) => p.user_id === u.id)
+    const meus = progressoPorUsuario.get(u.id) || []
     const concluidos = meus.filter((p) => p.status === 'concluido').length
     const temCert = certs.some((c) => c.user_id === u.id)
     const minhasMed = medalhas.filter((m) => m.user_id === u.id).length
